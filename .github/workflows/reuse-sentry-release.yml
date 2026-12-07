@@ -33,3 +33,6 @@ jobs:
             SENTRY_PROJECT: ${{ inputs.sentry-project }}
           with:
             environment: ${{ inputs.sentry-environment }}
+            # Commits deployed to dev from feature branches disappear after a
+            # squash merge or force push, so the previous release may be gone.
+            ignore_missing: true
