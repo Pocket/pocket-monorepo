@@ -44,10 +44,12 @@ runs:
     - name: Upload Sentry Source maps
       if: inputs.sentry-project != ''
       shell: bash
+      env:
+        SENTRY_AUTH_TOKEN: ${{ inputs.sentry-token }}
       run: |
         cd ~/bug/project/
-        pnpx @sentry/cli sourcemaps inject pruned/dist
-        pnpx @sentry/cli sourcemaps upload pruned/dist --release ${{ github.sha }} --auth-token ${{ inputs.sentry-token }} --org ${{ inputs.sentry-org }} --project ${{ inputs.sentry-project }}
+        pnpx @sentry/cli@4.6.0 sourcemaps inject pruned/dist
+        pnpx @sentry/cli@4.6.0 sourcemaps upload pruned/dist --release ${{ github.sha }} --org ${{ inputs.sentry-org }} --project ${{ inputs.sentry-project }} --no-wait
     - name: Package Lambda
       shell: bash
       run: |

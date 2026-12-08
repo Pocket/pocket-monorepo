@@ -88,12 +88,12 @@ RUN rm -rf node_modules/ && pnpm install --prod --filter=${SCOPE}... --frozen-lo
 
 # Inject sentry source maps
 RUN pnpm --filter=$SCOPE --prod deploy pruned
-RUN pnpx @sentry/cli sourcemaps inject pruned/dist
+RUN pnpx @sentry/cli@4.6.0 sourcemaps inject pruned/dist
 RUN mv ./.prisma.tmp pruned/node_modules/.prisma | true
 
 # If sentry project was passed, upload the source maps
 RUN --mount=type=secret,id=sentry_token \
-      if [ -n "$SENTRY_PROJECT" ] ; then pnpx @sentry/cli sourcemaps upload pruned/dist --release ${GIT_SHA} --auth-token $(cat /run/secrets/sentry_token) --org ${SENTRY_ORG} --project ${SENTRY_PROJECT} ; fi
+      if [ -n "$SENTRY_PROJECT" ] ; then SENTRY_AUTH_TOKEN=$(cat /run/secrets/sentry_token) pnpx @sentry/cli@4.6.0 sourcemaps upload pruned/dist --release ${GIT_SHA} --org ${SENTRY_ORG} --project ${SENTRY_PROJECT} --no-wait ; fi
 
 #----------------------------------------
 # Docker build step that:
