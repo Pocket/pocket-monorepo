@@ -271,9 +271,8 @@ telemetry:
           'aws.log.stream.names': '${env.AWS_LOG_STREAM_NAMES}'
           'aws.log.stream.arns': '${env.AWS_LOG_STREAM_ARNS}'
           'host.name': '${env.CONTAINER_NAME}'
-        sampler: 0.01 # Sample 1% of requests.
-        # The ALB adds X-Amzn-Trace-Id without a Sampled flag, which a parent-based sampler treats as "not sampled".
-        parent_based_sampler: false
+        sampler: 0.01 # (default) all requests are sampled (always_on|always_off|<0.0-1.0>)
+        parent_based_sampler: true
       propagation:
         aws_xray: true
 
