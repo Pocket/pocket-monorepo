@@ -94,7 +94,7 @@
     "@opentelemetry/exporter-trace-otlp-grpc": "0.57.1",
     "@opentelemetry/exporter-trace-otlp-http": "0.57.1",
     "@opentelemetry/id-generator-aws-xray": "1.2.2",
-    "@opentelemetry/instrumentation-knex": "0.44.0",
+    "@opentelemetry/instrumentation-knex": "0.65.0",
     "@opentelemetry/propagator-aws-xray": "1.26.1",
     "@opentelemetry/resource-detector-aws": "1.10.0",
     "@opentelemetry/resources": "1.30.1",
