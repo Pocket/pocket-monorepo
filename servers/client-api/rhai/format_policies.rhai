@@ -1,6 +1,6 @@
 fn process_request(request) {
-  let claims = request.context["apollo_authentication::JWT::claims"];
-  let policies = request.context["apollo_authorization::policies::required"];
+  let claims = request.context[Router.APOLLO_AUTHENTICATION_JWT_CLAIMS];
+  let policies = request.context["apollo::authorization::required_policies"];
   if claims != () {
     if policies != () {
       for key in policies.keys() {
@@ -20,6 +20,6 @@ fn process_request(request) {
         }
       }
     }
-    request.context["apollo_authorization::policies::required"] = policies; 
+    request.context["apollo::authorization::required_policies"] = policies; 
   }
 }

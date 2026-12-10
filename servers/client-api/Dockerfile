@@ -1,4 +1,4 @@
-FROM ghcr.io/apollographql/router:v1.61.13@sha256:638d2a337b89a33c95dd8adc7582965b0535de33afce12d2f9e6c4b1260caf24
+FROM ghcr.io/apollographql/router:v2.16.7@sha256:80fc6b0b6bb47f4272c43f49cb6ae7c5c7bc808711687ea3026db166a883fddf
 
 USER root
 
