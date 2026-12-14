@@ -1,6 +1,6 @@
 // Extract roles array into space-separated scope field
 fn process_request(request) {
-  let claims = request.context["apollo_authentication::JWT::claims"];
+  let claims = request.context[Router.APOLLO_AUTHENTICATION_JWT_CLAIMS];
   let scope = "";
   if claims != () {
     let roles = claims["roles"];
@@ -16,6 +16,6 @@ fn process_request(request) {
       }
     }
     claims["scope"] = scope;
-    request.context["apollo_authentication::JWT::claims"] = claims;
+    request.context[Router.APOLLO_AUTHENTICATION_JWT_CLAIMS] = claims;
   }
 };
